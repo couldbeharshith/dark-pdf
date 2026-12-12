@@ -1,4 +1,4 @@
-# dark-pdf
+# DarkPDF
 
 Turn a PDF into a dark grayscale copy, or export a PowerPoint presentation as a standard PDF, a dark PDF, or both.
 
