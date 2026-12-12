@@ -1,0 +1,26 @@
+# Local documents and conversion outputs
+*.[pP][dD][fF]
+*.[pP][pP][tT][xX]
+pdfs/
+.pptx2pdf-*/
+/files.txt
+*.bat
+
+# Python, uv and build artifacts
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.ruff_cache/
+.pytest_cache/
+.coverage
+
+# Local configuration and editors
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
