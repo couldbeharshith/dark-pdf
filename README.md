@@ -6,24 +6,26 @@ Dark copies use inverted page images. They keep the page size and order, but tex
 
 ## Quick start
 
-Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then run these commands in a terminal.
+Use Python 3.10 or newer. On Windows, run these commands in a terminal. On macOS or Linux, replace `py` with `python3`.
 
 ```sh
 git clone https://github.com/couldbeharshith/dark-pdf.git
 cd dark-pdf
-uv sync --locked
-uv run dark-pdf --help
+py -m pip install .
+py main.py --help
 ```
 
 PDF conversion works without Office. PPTX conversion requires Windows and the desktop version of Microsoft PowerPoint.
 
+If you use [uv](https://docs.astral.sh/uv/), run `uv sync --locked` instead of the pip install step. You can then use `uv run main.py` or `uv run dark-pdf`.
+
 ## Examples
 
 ```sh
-uv run dark-pdf "lecture notes.pdf"
-uv run dark-pdf slides.pptx -b
-uv run dark-pdf "course notes" -dr -o converted
-uv run dark-pdf notes.pdf --dpi 150 --workers 2 --overwrite
+py main.py "lecture notes.pdf"
+py main.py slides.pptx -b
+py main.py "course notes" -dr -o converted
+py main.py notes.pdf --dpi 150 --workers 2 --overwrite
 ```
 
 Pass any mix of files and folders. With no paths, the command scans the current folder. By default, outputs go in `pdfs/` beside each input file or inside each input folder. For example, `slides.pptx -b` creates `pdfs/slides.pdf` and `pdfs/slides_dark.pdf`.
@@ -39,4 +41,4 @@ Use `-r` to include subfolders and preserve their layout. Choose another output 
 
 Dark pages render at 300 DPI using up to four processes by default. Lower `--dpi` for faster, smaller copies or use `--workers 1` to reduce memory use.
 
-To run from any folder, install the command once with `uv tool install .` in the checkout. Both `dark-pdf` and `pptx2pdf` accept the same arguments.
+The pip install also provides `dark-pdf` and `pptx2pdf` commands. Both accept the same arguments.

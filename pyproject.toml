@@ -15,8 +15,9 @@ dark-pdf = "dark_pdf.cli:main"
 pptx2pdf = "dark_pdf.cli:main"
 
 [build-system]
-requires = ["uv_build>=0.8.4,<0.9"]
-build-backend = "uv_build"
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
 
-[tool.uv.build-backend]
-module-root = ""
+[tool.setuptools]
+packages = ["dark_pdf"]
+package-dir = { dark_pdf = "src" }

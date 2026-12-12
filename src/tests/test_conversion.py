@@ -9,8 +9,8 @@ from unittest.mock import patch
 
 import pymupdf
 
-from dark_pdf.cli import main
-from dark_pdf.planning import collect_inputs, plan_conversions
+from src.cli import main
+from src.planning import collect_inputs, plan_conversions
 
 
 class ConversionTests(unittest.TestCase):
@@ -93,8 +93,8 @@ class ConversionTests(unittest.TestCase):
         self.assertEqual(self.run_cli("--workers", "1", "--overwrite"), 0)
         self.assertTrue(existing.read_bytes().startswith(b"%PDF"))
 
-    @patch("dark_pdf.pipeline.powerpoint_session")
-    @patch("dark_pdf.pipeline.export_pptx")
+    @patch("src.pipeline.powerpoint_session")
+    @patch("src.pipeline.export_pptx")
     def test_pptx_batch_reuses_one_session(self, export, session):
         for name in ("first.pptx", "second.pptx"):
             (self.root / name).touch()
@@ -106,8 +106,8 @@ class ConversionTests(unittest.TestCase):
             sorted(p.name for p in self.output.iterdir()), ["first.pdf", "second.pdf"]
         )
 
-    @patch("dark_pdf.pipeline.powerpoint_session")
-    @patch("dark_pdf.pipeline.export_pptx")
+    @patch("src.pipeline.powerpoint_session")
+    @patch("src.pipeline.export_pptx")
     def test_failed_dark_render_keeps_both_outputs_unpublished(self, export, session):
         (self.root / "deck.pptx").touch()
         export.side_effect = lambda app, source, target: target.write_bytes(b"bad PDF")

@@ -4,7 +4,8 @@ Use `uv sync --locked` to prepare the environment. Manage dependencies with `uv 
 
 ## Code map
 
-- `dark_pdf/cli.py` parses arguments and reports exit codes. Keep `dark-pdf`, `pptx2pdf`, `python -m dark_pdf`, and the root Python launcher consistent.
+- Keep `main.py` as the only Python file at the root. All other Python code belongs in `src/`, including tests in `src/tests/`.
+- `src/cli.py` parses arguments and reports exit codes. Keep `py main.py`, `dark-pdf`, `pptx2pdf`, and the installed `python -m dark_pdf` consistent. The package name maps directly to `src/` in `pyproject.toml`.
 - `planning.py` discovers inputs and reserves names. Preserve the caller's working directory, skip the output subtree, and reserve all source paths before assigning outputs.
 - `pipeline.py` stages files and owns batch resources. Finish both renders before publishing either output. Continue to the next input after a conversion failure.
 - `powerpoint.py` handles Windows COM. Keep imports lazy, open decks read-only, and never quit a pre-existing PowerPoint session.
@@ -13,7 +14,8 @@ Use `uv sync --locked` to prepare the environment. Manage dependencies with `uv 
 ## Verification
 
 ```sh
-uv run --locked python -m unittest discover -s tests -v
+py main.py --help
+uv run --locked python -m unittest discover -s src/tests -v
 uv run --locked dark-pdf --help
 uv build
 ```

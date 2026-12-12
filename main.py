@@ -1,4 +1,4 @@
-"""Compatibility entry point for direct calls to pptx2pdf.py."""
+"""Run the converter from a checkout with plain Python or a local virtualenv."""
 
 import subprocess
 import sys
@@ -15,6 +15,6 @@ if __name__ == "__main__":
     if python.is_file() and Path(sys.prefix) != root / ".venv":
         raise SystemExit(subprocess.call([str(python), __file__, *sys.argv[1:]]))
 
-    from dark_pdf.cli import main
+    from src.cli import main
 
     raise SystemExit(main())
